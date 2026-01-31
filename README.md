@@ -136,8 +136,8 @@ cd fastYTB
 
 如有问题或建议，请通过以下方式联系：
 
-- 提交 [Issue](https://github.com/yourusername/fastYTB/issues)
-- 发送邮件至: your.email@example.com
+- 提交 [Issue](https://github.com/C-Joey/fastYTB/issues)
+- 发送邮件至: chenjoey1024@gmail.com
 
 ---
 
