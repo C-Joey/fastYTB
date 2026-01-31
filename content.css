@@ -1,0 +1,496 @@
+/* fastYTB - 极致 Apple 风格嵌入式设计 */
+
+:root {
+    --apple-bg: rgba(255, 255, 255, 0.88);
+    --apple-border: rgba(0, 0, 0, 0.08);
+    --apple-text-primary: #1d1d1f;
+    --apple-text-secondary: #86868b;
+    --apple-accent: #0071e3;
+    --apple-radius: 18px;
+    --apple-blur: 25px;
+}
+
+/* 嵌入面板容器 */
+.apple-panel {
+    margin: 12px 0 24px 0 !important;
+    width: 100% !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui !important;
+}
+
+.apple-card {
+    background: var(--apple-bg);
+    backdrop-filter: blur(var(--apple-blur));
+    -webkit-backdrop-filter: blur(var(--apple-blur));
+    border: 1px solid var(--apple-border);
+    border-radius: var(--apple-radius);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+.apple-card-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.apple-card-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--apple-text-primary);
+}
+
+/* 折叠逻辑 */
+.apple-card-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0 20px;
+}
+
+.apple-panel.is-expanded .apple-card-body {
+    max-height: 2500px;
+    opacity: 1;
+    padding: 0 20px 20px 20px;
+}
+
+.chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--apple-text-secondary);
+    border-bottom: 2px solid var(--apple-text-secondary);
+    transform: rotate(45deg);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.apple-panel.is-expanded .chevron {
+    transform: rotate(-135deg);
+}
+
+.section-divider {
+    height: 1px;
+    background: var(--apple-border);
+    margin-bottom: 20px;
+}
+
+/* 数据视觉 */
+.data-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--apple-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.data-value {
+    font-size: 16px;
+    color: var(--apple-text-primary);
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.ai-section {
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.ai-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.ai-badge {
+    background: #000;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+}
+
+/* 按钮 */
+.apple-button-primary {
+    background: #0071e3;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.apple-button-primary:hover {
+    background: #0077ed;
+    transform: scale(1.03);
+}
+
+/* 字幕标记 */
+.sub-status-tag {
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--apple-text-secondary);
+    background: rgba(0, 0, 0, 0.04);
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* AI 结果区域及滑动条逻辑 */
+.ai-result-content {
+    color: var(--apple-text-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    max-height: 550px;
+    /* 限制最大高度 */
+    overflow-y: auto;
+    /* 开启垂直滑动 */
+    padding-right: 8px;
+    /* 为滑动条留出空间 */
+    margin-top: 10px;
+}
+
+/* 自定义苹果风格滑动条 */
+.ai-result-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.ai-result-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ai-result-content::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.ai-result-content:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25);
+    /* 悬停时加深 */
+}
+
+/* 动画加载 */
+.apple-loading {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--apple-text-secondary);
+    font-size: 16px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
+}
+
+/* 深色模式适配 */
+[dark] :root {
+    --apple-bg: rgba(28, 28, 30, 0.88);
+    --apple-border: rgba(255, 255, 255, 0.12);
+    --apple-text-primary: #f5f5f7;
+    --apple-text-secondary: #a1a1a6;
+}
+
+[dark] .ai-section {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+[dark] .ai-badge {
+    background: #fff;
+    color: #000;
+}
+
+[dark] .sub-status-tag {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 深色模式滑动条 */
+[dark] .ai-result-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[dark] .ai-result-content:hover::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* 紧凑模式 - 让出空间 */
+.ai-section.compact-mode {
+    background: transparent !important;
+    padding: 0 !important;
+    margin-top: 5px !important;
+    border-radius: 0 !important;
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+/* 隐藏徽章 */
+.compact-mode .ai-badge {
+    display: none !important;
+}
+
+/* 调整按钮位置和尺寸 */
+.compact-mode .ai-header {
+    position: absolute;
+    top: -42px;
+    right: 0;
+    margin: 0;
+    width: auto;
+    z-index: 10;
+}
+
+/* 按钮变身 */
+.compact-mode .apple-button-primary {
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    background: transparent !important;
+    color: var(--apple-text-secondary) !important;
+    border: 1px solid var(--apple-border) !important;
+    border-radius: 12px !important;
+}
+
+.compact-mode .apple-button-primary:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: var(--apple-text-primary) !important;
+    transform: none !important;
+}
+
+/* 图标处理 */
+.btn-icon {
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+/* 修复紧凑模式下的结果间距 */
+.compact-mode .ai-result-content {
+    margin-top: 5px !important;
+    padding-top: 0 !important;
+}
+
+/* ========== 结构化结果样式 - 紧凑版 ========== */
+
+.ai-result-container {
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 高亮区域 - 简约卡片风格 */
+.result-highlight {
+    background: var(--apple-bg);
+    border: 1.5px solid #0071e3;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.highlight-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.highlight-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--apple-text-primary);
+    line-height: 1.4;
+}
+
+/* 内容区域 - 紧凑间距 */
+.result-content {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--apple-text-primary);
+}
+
+.result-content h1,
+.result-content h2,
+.result-content h3 {
+    margin-top: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--apple-text-primary);
+}
+
+.result-content h1 {
+    font-size: 17px;
+}
+
+.result-content h2 {
+    font-size: 16px;
+}
+
+.result-content h3 {
+    font-size: 15px;
+}
+
+.result-content p {
+    margin-bottom: 10px;
+}
+
+.result-content ul,
+.result-content ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.result-content li {
+    margin-bottom: 4px;
+    line-height: 1.5;
+}
+
+.result-content strong {
+    font-weight: 600;
+}
+
+.result-content code {
+    background: rgba(0, 0, 0, 0.06);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'Menlo', 'Monaco', monospace;
+    font-size: 12px;
+}
+
+/* 页脚区域 - 极简风格 */
+.result-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--apple-border);
+}
+
+.keywords-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--apple-text-secondary);
+    margin-bottom: 8px;
+}
+
+.keywords-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.keyword-tag {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    color: #0071e3;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border: 1px solid rgba(0, 113, 227, 0.3);
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.keyword-tag:hover {
+    background: rgba(0, 113, 227, 0.08);
+    border-color: #0071e3;
+}
+
+.keyword-tag::before {
+    content: '#';
+    opacity: 0.5;
+    margin-right: 2px;
+}
+
+/* 操作按钮 - 扁平风格 */
+.result-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--apple-border);
+    color: var(--apple-text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background: var(--apple-bg);
+    color: var(--apple-text-primary);
+    border-color: var(--apple-text-secondary);
+}
+
+.action-btn svg {
+    opacity: 0.6;
+}
+
+/* 深色模式适配 */
+[dark] .result-highlight {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: #4da3ff;
+}
+
+[dark] .result-content code {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[dark] .keyword-tag {
+    color: #4da3ff;
+    border-color: rgba(77, 163, 255, 0.3);
+}
+
+[dark] .keyword-tag:hover {
+    background: rgba(77, 163, 255, 0.15);
+    border-color: #4da3ff;
+}
+
+[dark] .action-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}

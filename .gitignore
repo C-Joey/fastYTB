@@ -1,0 +1,52 @@
+# 编辑器和 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 依赖目录
+node_modules/
+bower_components/
+
+# 构建输出
+dist/
+build/
+*.zip
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 配置文件（包含敏感信息）
+config.json
+.env
+.env.local
+
+# 备份文件
+*.backup
+*.bak
+*~
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+
+# Chrome 扩展打包
+*.crx
+*.pem
+
+# 测试覆盖率
+coverage/
+.nyc_output/
+
+# 其他
+.gemini/

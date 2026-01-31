@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="extSettings">fastYTB - 设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 fastYTB</h1>
+      <p class="subtitle" data-i18n="popupSubtitle">快速分析YouTube视频 - 配置AI API</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="openai" data-i18n="tabOpenAI">OpenAI 格式</button>
+      <button class="tab-btn" data-tab="gemini" data-i18n="tabGemini">Gemini API</button>
+    </div>
+
+    <!-- OpenAI Tab -->
+    <div class="tab-content active" id="openai-tab">
+      <div class="glass-panel">
+        <div class="form-group">
+          <label for="openai-provider" data-i18n="selProvider">选择服务商 (兼容 OpenAI)</label>
+          <select id="openai-provider">
+            <option value="openai" data-i18n="providerOpenAI">OpenAI (官方)</option>
+            <option value="kimi" data-i18n="providerKimi">Moonshot AI (Kimi)</option>
+            <option value="deepseek" data-i18n="providerDeepseek">DeepSeek</option>
+            <option value="ollama" data-i18n="providerOllama">Ollama (本地)</option>
+            <option value="custom" data-i18n="providerCustom">自定义 / 其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="openai-url" data-i18n="apiUrl">API 端点 URL</label>
+          <input type="text" id="openai-url" placeholder="https://api.openai.com/v1/chat/completions">
+        </div>
+        <div class="form-group">
+          <label for="openai-key" data-i18n="apiKey">API 密钥</label>
+          <div class="password-wrapper">
+            <input type="password" id="openai-key" placeholder="sk-...">
+            <button type="button" class="toggle-password-btn" title="Toggle Password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="openai-model" data-i18n="modelName">模型名称</label>
+          <select id="openai-model">
+            <option value="gpt-4o-mini">gpt-4o-mini (推荐)</option>
+            <option value="gpt-4o">gpt-4o</option>
+            <option value="gpt-4-turbo">gpt-4-turbo</option>
+            <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+            <option value="custom" data-i18n="customModel">自定义...</option>
+          </select>
+          <input type="text" id="openai-model-custom" data-i18n-placeholder="modelCustomPlaceholder"
+            placeholder="输入自定义模型名称" style="display:none;margin-top:8px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Gemini Tab -->
+    <div class="tab-content" id="gemini-tab">
+      <div class="glass-panel">
+        <div class="form-group">
+          <label for="gemini-key" data-i18n="apiKey">Gemini API 密钥</label>
+          <div class="password-wrapper">
+            <input type="password" id="gemini-key" placeholder="AIza...">
+            <button type="button" class="toggle-password-btn" title="Toggle Password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="gemini-model" data-i18n="modelName">模型名称</label>
+          <select id="gemini-model">
+            <option value="gemini-2.0-flash-lite-preview-02-05">Gemini 2.5 Flash Lite (推荐)</option>
+            <option value="gemini-2.0-flash-exp">gemini-2.0-flash-exp</option>
+            <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+            <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+            <option value="custom" data-i18n="customModel">自定义...</option>
+          </select>
+          <input type="text" id="gemini-model-custom" data-i18n-placeholder="modelCustomPlaceholder"
+            placeholder="输入自定义模型名称" style="display:none;margin-top:8px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Settings -->
+    <div class="glass-panel">
+      <div class="form-group">
+        <label for="default-api" data-i18n="defaultApiLabel">默认使用的 API</label>
+        <select id="default-api">
+          <option value="openai" data-i18n="defaultApiOpenAI">OpenAI 格式</option>
+          <option value="gemini" data-i18n="defaultApiGemini">Gemini API</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-top: 15px;">
+        <label for="prompt-template" style="display:flex; justify-content:space-between; align-items:center;">
+          <span data-i18n="promptTemplate">分析提示词模板</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" id="smart-prompt" style="width:auto; transform:scale(1.1);">
+            <label for="smart-prompt" style="font-size:11px; margin:0; cursor:pointer; color:#60a5fa;"
+              data-i18n="smartPrompt">智能匹配类型</label>
+          </div>
+        </label>
+        <textarea id="prompt-template" rows="3" placeholder="请分析这个YouTube视频..."></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="save-btn" class="btn btn-primary" data-i18n="saveBtn">💾 保存更改</button>
+      <button id="test-btn" class="btn btn-secondary" data-i18n="testBtn">⚡ 测试</button>
+    </div>
+
+    <div id="status"></div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
