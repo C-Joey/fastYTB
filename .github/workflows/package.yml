@@ -1,0 +1,35 @@
+name: Build and Release Extension
+
+on:
+  push:
+    tags:
+      - 'v*' # 当推送以 v 开头的标签时触发，例如 v1.0.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create Zip Package
+        run: |
+          # 创建打包目录
+          mkdir fastYTB-extension
+          
+          # 复制必要文件和文件夹
+          cp -r icons modules background.js content.css content.js i18n.js manifest.json options.html options.js options.css popup.html popup.js popup.css LICENSE fastYTB-extension/
+          
+          # 压缩
+          zip -r fastYTB-v${{ github.ref_name }}.zip fastYTB-extension
+          
+      - name: Create Release
+        id: create_release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: fastYTB-v${{ github.ref_name }}.zip
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
